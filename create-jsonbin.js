@@ -40,13 +40,7 @@ const portfolioData = {
       tags: ["Flutter", "PHP", "MySQL", "AI"],
       github: "https://github.com/Vinay-Yadav25",
       demo: ""
-      screens: [
-        { src: "app_assets/myolix/1.jpg", caption: "Login & onboarding — tell us about you" },
-        { src: "app_assets/myolix/2.jpg", caption: "Body scan & body composition tracking" },
-        { src: "app_assets/myolix/3.jpg", caption: "Dashboard & profile" },
-        { src: "app_assets/myolix/4.jpg", caption: "Dashboard & weekly workout plan" },
-        { src: "assets/myolix/5.jpg", caption: "Splash screen & create account" }
-      ]
+      
     },
     {
       id: "p3",
