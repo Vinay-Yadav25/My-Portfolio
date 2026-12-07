@@ -13,7 +13,7 @@ const DEFAULTS = {
       desc: "Detects AI-generated and copied content using FastAPI and ML models with high accuracy.",
       tags: ["FastAPI", "Machine Learning", "Python"],
       github: "https://github.com/Vinay-Yadav25/AI-Plagiarism-Detection-Tool",
-      demo: ""
+      demo: "https://ai-text-detection-tool.onrender.com"
     },
     {
       id: "p2",
@@ -22,7 +22,14 @@ const DEFAULTS = {
       desc: "Personalized AI workout plans with progress tracking and intelligent fitness recommendations.",
       tags: ["Flutter", "PHP", "MySQL", "AI"],
       github: "https://github.com/Vinay-Yadav25",
-      demo: ""
+      demo: "",
+      screens: [
+        { src: "assets/myolix/1.jpeg", caption: "Create Account & Onboarding " },
+        { src: "assets/myolix/2.jpeg", caption: "Login & About" },
+        { src: "assets/myolix/3.jpeg", caption: "Dashboard & Weekly plan" },
+        { src: "assets/myolix/4.jpeg", caption: "Dashboard & Profile" },
+        { src: "assets/myolix/5.jpeg", caption: "Body scan & Body composition tracking" }
+      ]
     },
     {
       id: "p3",
@@ -31,7 +38,7 @@ const DEFAULTS = {
       desc: "Real-time YOLOv8 safety detection system with Streamlit dashboard, alerts, and metrics.",
       tags: ["YOLOv8", "Computer Vision", "Streamlit"],
       github: "https://github.com/Vinay-Yadav25/AI-Based-Helmet-Detection",
-      demo: ""
+      demo: "https://huggingface.co/spaces/Vinay-yadav-25/HelmetDetection-for-ConstructionSites"
     }
   ],
 
@@ -40,41 +47,43 @@ const DEFAULTS = {
       id: "s1",
       icon: "🖥️",
       name: "Frontend",
-      tags: ["HTML", "CSS", "JavaScript"]
+      tags: ["HTML", "CSS", "JavaScript"],
+      logos: { "HTML": "assets/html.png", "CSS": "assets/css.png", "JavaScript": "assets/JavaScript-logo.png" }
     },
     {
       id: "s2",
       icon: "💻",
       name: "Languages",
-      tags: ["Python", "Java", "C"]
+      tags: ["Python", "Java", "C"],
+      logos: { "Python": "assets/python.png", "Java": "assets/java.png", "C": "assets/C.png" }
     },
     {
       id: "s3",
       icon: "⚙️",
       name: "Backend",
-      tags: ["⚡ FastAPI", "🐘 PHP", "MySQL"]
+      tags: ["⚡ FastAPI", "🐘 PHP", "MySQL"],
+      logos: { "MySQL": "assets/mysql.png" }
     },
     {
       id: "s4",
       icon: "🤖",
       name: "AI / ML",
-      tags: [
-        "🧠 Deep Learning",
-        "👁️ Computer Vision",
-        "🎯 YOLOv8"
-      ]
+      tags: ["🧠 Deep Learning", "👁️ Computer Vision", "🎯 YOLOv8"],
+      logos: {}
     },
     {
       id: "s5",
       icon: "📱",
       name: "Mobile Dev",
-      tags: ["📱 Flutter", "🎯 Dart"]
+      tags: ["📱 Flutter", "🎯 Dart"],
+      logos: {}
     },
     {
       id: "s6",
       icon: "🛠️",
       name: "Tools",
-      tags: ["VS Code", "GitHub", "ChatGPT"]
+      tags: ["VS Code", "GitHub", "ChatGPT"],
+      logos: { "VS Code": "assets/vscode.png", "GitHub": "assets/github.png", "ChatGPT": "assets/gpt.png" }
     }
   ]
 };
@@ -347,6 +356,9 @@ async function doLogin() {
 
     loginErr.textContent = "";
 
+
+    // Load resume settings into the Resume tab
+    loadResumeSettings();
 
     // Automatically load latest cloud data
     await loadCloudDataAutomatically();
@@ -689,8 +701,9 @@ document
 
     if (index > -1) {
 
+      // Merge so fields the form doesn't edit (e.g. screens) are preserved
       data.projects[index] =
-        proj;
+        { ...data.projects[index], ...proj };
 
     } else {
 
@@ -1609,8 +1622,6 @@ document
     updateResumeOnGitHub
   );
 
-
-loadResumeSettings();
 
 
 // ================================================================

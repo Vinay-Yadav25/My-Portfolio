@@ -130,19 +130,15 @@
           </div>
           <div class="about-stats">
             <div class="stat-card">
-              <span class="stat-num">3+</span>
+              <span class="stat-num" id="stat-projects">1</span>
               <span class="stat-label">Projects Built</span>
             </div>
             <div class="stat-card">
-              <span class="stat-num">6+</span>
+              <span class="stat-num" id="stat-skills">1</span>
               <span class="stat-label">Technologies</span>
             </div>
-            <!-- <div class="stat-card">
-              <span class="stat-num">4th</span>
-              <span class="stat-label">Year B.Tech</span>
-            </div> -->
             <div class="stat-card">
-              <span class="stat-num">AI</span>
+              <span class="stat-num" id="stat-spec">AI</span>
               <span class="stat-label">Specialisation</span>
             </div>
           </div>
@@ -163,7 +159,12 @@
     <section id="projects" class="section fly-in">
       <div class="container">
         <div class="section-label">03 / Projects</div>
-        <h2 class="section-title">Featured Work</h2>
+        <h2 class="section-title">
+          Featured Work
+          <span class="section-count-badge" id="project-count-badge">
+            <span id="stat-proj-count">1</span> Projects
+          </span>
+        </h2>
         <div class="projects-grid" id="projects-container"></div>
       </div>
     </section>
@@ -219,6 +220,21 @@
         </div>
       </div>
     </footer>
+
+    <!-- ===== DEMO GALLERY LIGHTBOX ===== -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Project demo screenshots">
+      <button type="button" class="lb-close" id="lb-close" aria-label="Close">&times;</button>
+      <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">&#8249;</button>
+      <figure class="lb-stage">
+        <img id="lb-img" src="" alt="" />
+        <figcaption id="lb-cap"></figcaption>
+      </figure>
+      <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">&#8250;</button>
+      <div class="lb-footer">
+        <div class="lb-dots" id="lb-dots"></div>
+        <div class="lb-count" id="lb-count"></div>
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>

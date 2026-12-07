@@ -42,7 +42,14 @@ document.addEventListener("DOMContentLoaded", function () {
       { id:"p2", num:"02", title:"AI-Workout App",
         desc:"Personalized AI workout plans with progress tracking and intelligent fitness recommendations.",
         tags:["Flutter","PHP","MySQL","AI"],
-        github:"https://github.com/Vinay-Yadav25", demo:"" },
+        github:"https://github.com/Vinay-Yadav25", demo:"",
+        screens:[
+          { src:"assets/myolix/1.jpg", caption:"Splash screen & Onboarding " },
+          { src:"assets/myolix/2.jpg", caption:"Login & About" },
+          { src:"assets/myolix/3.jpg", caption:"Dashboard & Weekly plan" },
+          { src:"assets/myolix/4.jpg", caption:"Dashboard & Profile" },
+          { src:"assets/myolix/5.jpg", caption:"Body scan & Body composition tracking" }
+        ] },
       { id:"p3", num:"03", title:"AI Helmet Detection",
         desc:"Real-time YOLOv8 safety detection system with Streamlit dashboard, alerts, and metrics.",
         tags:["YOLOv8","Computer Vision","Streamlit"],
@@ -61,7 +68,15 @@ document.addEventListener("DOMContentLoaded", function () {
   function getPortfolioData() {
     try {
       const raw = localStorage.getItem(DATA_KEY);
-      return raw ? JSON.parse(raw) : DEFAULTS;
+      const data = raw ? JSON.parse(raw) : DEFAULTS;
+      // Saved/cloud data may predate screenshots — fall back to defaults by id
+      data.projects.forEach(p => {
+        if (!p.screens || !p.screens.length) {
+          const d = DEFAULTS.projects.find(x => x.id === p.id);
+          if (d && d.screens) p.screens = d.screens;
+        }
+      });
+      return data;
     } catch(e) { return DEFAULTS; }
   }
 
@@ -108,7 +123,12 @@ document.addEventListener("DOMContentLoaded", function () {
             : ""}
           ${p.demo
             ? `<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn--demo">Live Demo <span>▶</span></a>`
-            : `<a href="#" class="project-btn project-btn--demo" title="Live demo coming soon">Live Demo <span>▶</span></a>`}
+            : (p.screens && p.screens.length)
+              ? `<button type="button" class="project-btn project-btn--demo" data-gallery="${p.id}">App Demo <span>▶</span></button>`
+              : `<a href="#" class="project-btn project-btn--demo" title="Live demo coming soon">Live Demo <span>▶</span></a>`}
+          ${(p.demo && p.screens && p.screens.length)
+            ? `<button type="button" class="project-btn" data-gallery="${p.id}">Screenshots <span>▣</span></button>`
+            : ""}
         </div>
       </div>
     `).join("");
@@ -139,6 +159,185 @@ document.addEventListener("DOMContentLoaded", function () {
   // Render immediately on load
   renderPortfolioProjects();
   renderPortfolioSkills();
+
+  // ================================================================
+  //  DEMO GALLERY — lightbox for project screenshots
+  // ================================================================
+  const lb      = document.getElementById("lightbox");
+  const lbImg   = document.getElementById("lb-img");
+  const lbCap   = document.getElementById("lb-cap");
+  const lbCount = document.getElementById("lb-count");
+  const lbDots  = document.getElementById("lb-dots");
+  let lbSlides = [], lbIndex = 0;
+
+  function lbShow(i) {
+    if (!lbSlides.length) return;
+    lbIndex = (i + lbSlides.length) % lbSlides.length;
+    const slide = lbSlides[lbIndex];
+    lbImg.classList.remove("lb-in");
+    lbImg.src = slide.src;
+    lbImg.alt = slide.caption || "Project screenshot";
+    lbCap.textContent   = slide.caption || "";
+    lbCount.textContent = (lbIndex + 1) + " / " + lbSlides.length;
+    lbDots.querySelectorAll("button").forEach((d, n) => d.classList.toggle("active", n === lbIndex));
+    void lbImg.offsetWidth;            // restart fade animation
+    lbImg.classList.add("lb-in");
+    // preload neighbours
+    [lbIndex + 1, lbIndex - 1].forEach(n => {
+      const nb = lbSlides[(n + lbSlides.length) % lbSlides.length];
+      if (nb) new Image().src = nb.src;
+    });
+  }
+
+  function lbOpen(projectId) {
+    const proj = getPortfolioData().projects.find(p => p.id === projectId);
+    if (!proj || !proj.screens || !proj.screens.length) return;
+    lbSlides = proj.screens;
+    lbDots.innerHTML = lbSlides.map((_, n) => `<button type="button" aria-label="Go to screenshot ${n + 1}"></button>`).join("");
+    lbDots.querySelectorAll("button").forEach((d, n) => d.addEventListener("click", () => lbShow(n)));
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lbShow(0);
+  }
+
+  function lbClose() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  if (lb) {
+    document.getElementById("projects-container").addEventListener("click", e => {
+      const btn = e.target.closest("[data-gallery]");
+      if (btn) lbOpen(btn.dataset.gallery);
+    });
+    document.getElementById("lb-close").addEventListener("click", lbClose);
+    document.getElementById("lb-prev").addEventListener("click", () => lbShow(lbIndex - 1));
+    document.getElementById("lb-next").addEventListener("click", () => lbShow(lbIndex + 1));
+    lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-stage")) lbClose(); });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape")     lbClose();
+      if (e.key === "ArrowRight") lbShow(lbIndex + 1);
+      if (e.key === "ArrowLeft")  lbShow(lbIndex - 1);
+    });
+    let touchX = null;
+    lb.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) lbShow(lbIndex + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+  }
+
+  // ================================================================
+  //  ABOUT STATS — dynamic count-up from portfolio data
+  // ================================================================
+
+  // Counts total unique skill tags across all categories
+  function countTotalSkills(data) {
+    return data.skills.reduce((sum, cat) => sum + cat.tags.length, 0);
+  }
+
+  // Smooth easeOutQuart — fast start, graceful finish
+  function easeOutQuart(t) {
+    return 1 - Math.pow(1 - t, 4);
+  }
+
+  // Animate a single stat element from 1 → target over duration ms
+  function animateStat(el, target, duration, suffix) {
+    if (!el) return;
+    const start = performance.now();
+    el.classList.add("counting");
+    el.textContent = "1" + suffix; // start visible from 1
+
+    function step(now) {
+      const elapsed  = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Map progress to range 1 → target
+      const value    = Math.round(1 + easeOutQuart(progress) * (target - 1));
+      el.textContent = value + suffix;
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.classList.remove("counting");
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Run stats once when About section scrolls into view
+  let statsAnimated = false;
+
+  const aboutSection = document.getElementById("about");
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !statsAnimated) {
+        statsAnimated = true;
+
+        const data         = getPortfolioData();
+        const projectCount = data.projects.length;
+        const skillCount   = countTotalSkills(data);
+
+        // Stagger: projects first, skills 200ms later
+        animateStat(
+          document.getElementById("stat-projects"),
+          projectCount, 2500, "+"
+        );
+        setTimeout(() => {
+          animateStat(
+            document.getElementById("stat-skills"),
+            skillCount, 2500, "+"
+          );
+        }, 400);
+      }
+
+      // Reset when scrolled away so it replays on next visit
+      if (!entry.isIntersecting) {
+        statsAnimated = false;
+        const pEl = document.getElementById("stat-projects");
+        const sEl = document.getElementById("stat-skills");
+        if (pEl) pEl.textContent = "1";
+        if (sEl) sEl.textContent = "1";
+      }
+    });
+  }, { threshold: 0.3 });
+
+  if (aboutSection) statsObserver.observe(aboutSection);
+
+  // ── Projects section count-up ──────────────────────────────
+  // Animates the "X Projects" badge in the Projects section header
+  let projBadgeAnimated = false;
+
+  const projectsSection = document.getElementById("projects");
+
+  const projBadgeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !projBadgeAnimated) {
+        projBadgeAnimated = true;
+        const data  = getPortfolioData();
+        const badge = document.getElementById("project-count-badge");
+        if (badge) badge.classList.add("visible");
+        animateStat(
+          document.getElementById("stat-proj-count"),
+          data.projects.length, 2000, ""
+        );
+      }
+      if (!entry.isIntersecting) {
+        projBadgeAnimated = false;
+        const el    = document.getElementById("stat-proj-count");
+        const badge = document.getElementById("project-count-badge");
+        if (el)    el.textContent = "1";
+        if (badge) badge.classList.remove("visible");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  if (projectsSection) projBadgeObserver.observe(projectsSection);
 
   // ================================================================
   //  BACKGROUND — Reactive Dot Grid + Data Pulse Streams

@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 /* ================================================================
    LOADER
    ================================================================ */
@@ -116,7 +118,6 @@
   cursor: pointer;
 }
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 /* ===== RESET ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -572,6 +573,13 @@ body {
   white-space: nowrap;
   z-index: 2;
   animation: float 3s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+.badge:hover {
+  opacity: 1;
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,232,122,0.3);
 }
 
 .badge-1 { top: 10px;  right: -10px; animation-delay: 0s; }
@@ -693,9 +701,53 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  transition: transform 0.1s ease;
+  display: inline-block;
+}
+
+/* Subtle scale pulse during count-up */
+.stat-num.counting {
+  animation: statPulse 0.08s ease infinite alternate;
+}
+
+@keyframes statPulse {
+  from { transform: scale(1); }
+  to   { transform: scale(1.04); }
 }
 
 .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+/* ── Projects section count badge ── */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.section-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(0, 232, 122, 0.08);
+  border: 1px solid rgba(0, 232, 122, 0.25);
+  border-radius: 999px;
+  padding: 4px 14px;
+  letter-spacing: 0.3px;
+  /* Fade in when JS sets the value */
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s;
+}
+
+.section-count-badge.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 /* ===== SKILLS ===== */
 .skills-grid {
@@ -1179,4 +1231,117 @@ footer p { color: var(--muted); font-size: 0.82rem; }
   .badge { font-size: 0.65rem; padding: 4px 10px; }
   .badge-1, .badge-3 { right: 0; }
   .badge-2, .badge-4 { left: 0; }
+}
+
+/* ================================================================
+   DEMO GALLERY LIGHTBOX
+   ================================================================ */
+button.project-btn { font-family: inherit; cursor: pointer; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 10, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.open { opacity: 1; visibility: visible; }
+
+.lb-stage {
+  margin: 0;
+  max-width: min(1100px, 86vw);
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lb-stage img {
+  max-width: 100%;
+  max-height: calc(82vh - 50px);
+  border-radius: 14px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 232, 122, 0.15);
+  object-fit: contain;
+}
+
+.lb-stage img.lb-in { animation: lbFade 0.35s ease both; }
+
+@keyframes lbFade {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.lb-stage figcaption {
+  color: rgba(232, 245, 240, 0.85);
+  font-size: 0.9rem;
+  text-align: center;
+  min-height: 1.4em;
+}
+
+.lb-close,
+.lb-nav {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(0, 232, 122, 0.3);
+  color: var(--accent, #00e87a);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lb-close:hover,
+.lb-nav:hover {
+  background: rgba(0, 232, 122, 0.18);
+  box-shadow: 0 0 16px rgba(0, 232, 122, 0.3);
+}
+
+.lb-close { top: 20px; right: 24px; width: 42px; height: 42px; font-size: 1.7rem; }
+.lb-nav   { top: 50%; width: 48px; height: 48px; font-size: 2rem; transform: translateY(-50%); }
+.lb-nav:hover { transform: translateY(-50%) scale(1.08); }
+.lb-prev  { left: 24px; }
+.lb-next  { right: 24px; }
+
+.lb-footer {
+  position: absolute;
+  bottom: 22px;
+  left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lb-dots { display: flex; gap: 8px; }
+.lb-dots button {
+  width: 8px; height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.lb-dots button.active { width: 24px; background: var(--accent, #00e87a); }
+
+.lb-count { font-size: 0.75rem; color: rgba(232, 245, 240, 0.5); letter-spacing: 1px; }
+
+@media (max-width: 768px) {
+  .lb-stage { max-width: 94vw; }
+  .lb-nav   { width: 40px; height: 40px; font-size: 1.6rem; }
+  .lb-prev  { left: 8px; }
+  .lb-next  { right: 8px; }
+  .lb-close { top: 12px; right: 12px; }
 }
