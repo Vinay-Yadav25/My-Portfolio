@@ -38,7 +38,7 @@ const portfolioData = {
       title: "AI-Workout App",
       desc: "Personalized AI workout plans with progress tracking and intelligent fitness recommendations.",
       tags: ["Flutter", "PHP", "MySQL", "AI"],
-      github: "https://github.com/Vinay-Yadav25",
+      github: "https://github.com/Vinay-Yadav25/Personalized-AI-Workout-App-Myolix",
       demo: ""
       
     },
