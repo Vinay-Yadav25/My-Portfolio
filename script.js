@@ -813,31 +813,83 @@ document.addEventListener("DOMContentLoaded", function () {
     { threshold: 0.12 },
   ).observe(document.getElementById("skills"));
 
-  // ================================================================
-  //  CONTACT FORM
-  // ================================================================
-  const form = document.getElementById("contact-form");
-  const popup = document.getElementById("popup");
-  const closeBtn = document.querySelector(".close-btn");
+ 
 
-  form.addEventListener("submit", function (e) {
+
+// ================================================================
+// CONTACT FORM - EMAILJS
+// ================================================================
+
+const form = document.getElementById("contact-form");
+const popup = document.getElementById("popup");
+const closeBtn = document.querySelector(".close-btn");
+
+// EmailJS Configuration
+const SERVICE_ID = "service_7a5i35c";
+const TEMPLATE_ID = "template_giaa6fu";
+const PUBLIC_KEY = "sdWLjmxWjSVJM--Lw";
+
+if (form) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    fetch(form.action, {
-      method: form.method,
-      body: new FormData(form),
-      headers: { Accept: "application/json" },
-    })
-      .then((res) => {
-        if (res.ok) {
-          form.reset();
-          popup.style.display = "flex";
-          setTimeout(() => (popup.style.display = "none"), 4000);
-        } else alert("⚠️ Something went wrong. Please try again.");
-      })
-      .catch(() =>
-        alert("❌ Submission failed. Please check your connection."),
-      );
-  });
 
-  closeBtn.addEventListener("click", () => (popup.style.display = "none"));
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    if (submitBtn.disabled) return;
+
+    const originalText = submitBtn.innerHTML;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+
+    const startTime = performance.now();
+
+    try {
+      const response = await emailjs.sendForm(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        form,
+        {
+          publicKey: PUBLIC_KEY
+        }
+      );
+
+      console.log("EmailJS Status:", response.status);
+      console.log("EmailJS Response:", response.text);
+
+      console.log(
+        "Submission time:",
+        ((performance.now() - startTime) / 1000).toFixed(2),
+        "seconds"
+      );
+
+      form.reset();
+
+      if (popup) {
+        popup.style.display = "flex";
+
+        setTimeout(() => {
+          popup.style.display = "none";
+        }, 4000);
+      } else {
+        alert("Message sent successfully!");
+      }
+
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      alert("Unable to send message. Please try again.");
+
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
+    }
+  });
+}
+
+if (closeBtn && popup) {
+  closeBtn.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+}
+
 });
