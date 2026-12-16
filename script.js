@@ -141,9 +141,18 @@ document.addEventListener("DOMContentLoaded", function () {
       const data = raw ? JSON.parse(raw) : DEFAULTS;
       // Saved/cloud data may predate screenshots — fall back to defaults by id
       data.projects.forEach((p) => {
-        if (!p.screens || !p.screens.length) {
-          const d = DEFAULTS.projects.find((x) => x.id === p.id);
-          if (d && d.screens) p.screens = d.screens;
+        const d = DEFAULTS.projects.find((x) => x.id === p.id);
+
+        if (!d) return;
+
+        // Restore missing demo links
+        if (!p.demo && d.demo) {
+          p.demo = d.demo;
+        }
+
+        // Restore missing screenshots
+        if ((!p.screens || !p.screens.length) && d.screens) {
+          p.screens = d.screens;
         }
       });
       return data;
