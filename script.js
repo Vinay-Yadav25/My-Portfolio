@@ -50,7 +50,8 @@ document.addEventListener("DOMContentLoaded", function () {
         title: "AI-Workout App",
         desc: "Personalized AI workout plans with progress tracking and intelligent fitness recommendations.",
         tags: ["Flutter", "PHP", "MySQL", "AI"],
-        github: "https://github.com/Vinay-Yadav25/Personalized-AI-Workout-App-Myolix",
+        github:
+          "https://github.com/Vinay-Yadav25/Personalized-AI-Workout-App-Myolix",
         demo: "",
         screens: [
           {
@@ -154,7 +155,16 @@ document.addEventListener("DOMContentLoaded", function () {
         if ((!p.screens || !p.screens.length) && d.screens) {
           p.screens = d.screens;
         }
+
+        // Correct outdated Myolix GitHub URL
+        if (
+          p.id === "p2" &&
+          (!p.github || p.github === "https://github.com/Vinay-Yadav25")
+        ) {
+          p.github = d.github;
+        }
       });
+
       return data;
     } catch (e) {
       return DEFAULTS;
