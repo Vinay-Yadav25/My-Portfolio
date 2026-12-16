@@ -1,195 +1,171 @@
 # 🚀 Vinay Yadav — Personal Portfolio
 
-> AI/ML Engineer & Web Developer · Final-year B.Tech CSE (AIML) · JNTUH Hyderabad
+> AI/ML Engineer & Web Developer
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-Visit-00e87a?style=for-the-badge&logo=github)](https://vinay-yadav25.github.io/My-Portfolio/)
 [![GitHub](https://img.shields.io/badge/GitHub-Vinay--Yadav25-181717?style=for-the-badge&logo=github)](https://github.com/Vinay-Yadav25)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-vinay--yadav--25vy-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/vinay-yadav-25vy/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/vinay-yadav-25vy/)
+![EmailJS](https://img.shields.io/badge/Email-EmailJS-orange?style=for-the-badge)
 
-<!-- ---
+## Overview
 
-## 📸 Preview
+A responsive personal portfolio showcasing my AI/ML, web and mobile development projects, technical skills and professional profile. Built with vanilla web technologies and hosted on GitHub Pages, with a client-side EmailJS contact form connected to Gmail.
 
-<!-- ![Portfolio Preview](assets/profile.JPG) -->
+## Features
 
---- -->
+- Animated introduction and rotating professional roles.
+- Interactive Canvas background with cursor-reactive dots, pulses and click effects.
+- Scroll-triggered animations, animated skill badges and a frosted-glass navigation bar.
+- Responsive navigation and layouts for desktop, tablet and mobile.
+- Project cards with repository links, demo links and screenshots where available.
+- Admin interface for managing portfolio content, with browser-local persistence.
+- EmailJS contact form with sending feedback, duplicate submission prevention, error handling and a success popup.
+- SEO metadata and social sharing tags.
 
-## ✨ Features
+## Featured projects
 
-- **Interactive Background** — Reactive dot grid with data pulse beams, click shockwaves, and random flickers that respond to mouse movement
-- **Typewriter Animation** — Role text cycles through AI/ML Engineer, Web Developer, Flutter Developer, Passionate Builder
-- **Fly-in Scroll Animations** — Sections animate into view as you scroll
-- **Skill Tag Stagger** — Skill badges cascade in with a wave animation on scroll
-- **Frosted Glass Navbar** — Sticky navbar with backdrop blur, scroll-aware darkening, and animated underline hover effects
-- **Responsive Mobile Menu** — Slide-in drawer with hamburger ↔ ✕ icon swap, outside-click and ESC key close
-- **Project Cards** — GitHub and Live Demo buttons per project with hover glow effects
-- **Working Contact Form** — Powered by FormSubmit with a success popup
-- **SEO Ready** — Meta description, keywords, Open Graph tags
-- **Fully Responsive** — Mobile-first layout across all screen sizes
+| Project | Technologies | Repository |
+|---|---|---|
+| AI Plagiarism Detection | Python, FastAPI, Machine Learning | [View project](https://github.com/Vinay-Yadav25/AI-Plagiarism-Detection-Tool) |
+| Myolix — Personalized AI Workout App | Flutter, PHP, MySQL | [View project](https://github.com/Vinay-Yadav25/Personalized-AI-Workout-App-Myolix) |
+| AI Helmet Detection | YOLOv8, Computer Vision, Streamlit | [View project](https://github.com/Vinay-Yadav25/AI-Based-Helmet-Detection) |
 
----
-
-## 🗂️ Project Structure
-
-```
-Vinay-s-Portfolio/
-│
-├── index.html          # Main HTML — all sections
-├── style.css           # All styles — layout, animations, responsive
-├── script.js           # Interactive background + all JS logic
-│
-└── assets/
-    ├── profile.JPG     # Profile photo
-    ├── favicon.ico     # Browser tab icon
-    ├── gmail.png       # Social icon
-    ├── linkedin.png    # Social icon
-    ├── github.png      # Social icon
-    ├── html.png        # Skill icon
-    ├── css.png         # Skill icon
-    ├── JavaScript-logo.png
-    ├── python.png
-    ├── java.png
-    ├── C.png
-    ├── mysql.png
-    ├── vscode.png
-    └── gpt.png
-```
-
----
-
-## 🧩 Sections
-
-| # | Section | Description |
-|---|---------|-------------|
-| 01 | **Hero** | Name, role typewriter, CTA buttons, social links, profile photo |
-| 02 | **About** | Bio, stats cards (Projects, Technologies, Year, Specialisation) |
-| 03 | **Skills** | 6 category cards — Frontend, Languages, Backend, AI/ML, Mobile, Tools |
-| 04 | **Projects** | 3 featured projects with tech tags, GitHub and Live Demo buttons |
-| 05 | **Contact** | Contact info + working form via FormSubmit |
-
----
-
-## 🛠️ Tech Stack
+## Technology stack
 
 | Layer | Technology |
-|-------|-----------|
+|---|---|
 | Structure | HTML5 |
-| Styling | CSS3 (Custom Properties, Grid, Flexbox, Animations) |
-| Interactivity | Vanilla JavaScript (Canvas API, IntersectionObserver) |
-| Fonts | Inter + Space Grotesk (Google Fonts) |
-| Typewriter | [Typed.js](https://github.com/mattboldt/typed.js/) |
-| Contact Form | [FormSubmit](https://formsubmit.co/) |
+| Styling | CSS3, Grid, Flexbox, animations |
+| Interactivity | Vanilla JavaScript, Canvas API, IntersectionObserver |
+| Typography | Inter, Space Grotesk (Google Fonts) |
+| Typewriter | Typed.js |
+| Local persistence | Browser localStorage |
+| Contact form | EmailJS Browser SDK v4 |
+| Email service | Gmail via EmailJS |
 | Hosting | GitHub Pages |
+| Version control | Git and GitHub |
 
----
+## Project structure
 
-## 🎨 Background Animation
+Key files and directories:
 
-The interactive background is built entirely on the HTML5 Canvas API with no external libraries:
+```text
+My-Portfolio/
+├── index.html       # Main portfolio and contact form
+├── style.css        # Layout, responsive styles and animations
+├── script.js        # Portfolio interactions and EmailJS integration
+├── admin.html       # Admin interface
+├── admin.js         # Admin logic
+├── assets/          # Images, icons and other media
+└── README.md        # Documentation
+```
 
-- **Dot Grid** — evenly spaced dots across the viewport that brighten and scale near the cursor using a smoothstep curve
-- **Data Pulse Beams** — gradient-stroked lines shoot horizontally and vertically at random intervals, simulating network traffic
-- **Click Shockwaves** — double expanding rings radiate outward from any click
-- **Random Flickers** — dots light up randomly to simulate live server activity
-- All animations run at 60fps via `requestAnimationFrame`
+## Getting started
 
----
-
-## 🚀 Getting Started
-
-### Clone the repo
 ```bash
-git clone https://github.com/Vinay-Yadav25/Vinay-s-Portfolio.git
-cd Vinay-s-Portfolio
+git clone https://github.com/Vinay-Yadav25/My-Portfolio.git
+cd My-Portfolio
 ```
 
-### Run locally
-No build tools needed. Open directly in your browser:
+Open the folder in VS Code and launch `index.html` using the Live Server extension. No package installation or build step is required. An internet connection is needed for external libraries and email submission.
+
+## Contact form — EmailJS
+
+EmailJS replaces the previous FormSubmit integration. The portfolio sends form data through the EmailJS browser SDK without requiring a separate PHP server or database.
+
+```mermaid
+flowchart TD
+    A[Visitor submits contact form] --> B[Disable button and show Sending]
+    B --> C[EmailJS sendForm]
+    C --> D{API result}
+    D -->|Success| E[Reset form and show success popup]
+    D -->|Error| F[Display error and retain input]
+    C --> G[Gmail delivery]
+    E --> H[Restore button]
+    F --> H
+```
+
+### Configure your own EmailJS account
+
+1. Create an account at [EmailJS](https://www.emailjs.com/).
+2. Connect a Gmail service in Email Services.
+3. Create a contact email template with variables `{{name}}`, `{{email}}` and `{{comment}}`.
+4. Set the recipient to your own email address, use the default sender address and set Reply To to `{{email}}`.
+5. Copy your Service ID, Template ID and Public Key into `script.js`:
+
+```javascript
+const SERVICE_ID = "YOUR_SERVICE_ID";
+const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+const PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+```
+
+The browser SDK must load before the portfolio script in `index.html`:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="script.js"></script>
+```
+
+The form uses the ID `contact-form` and input names `name`, `email` and `comment`. Keep these synchronized with the template. The submission handler uses:
+
+```javascript
+await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, {
+  publicKey: PUBLIC_KEY
+});
+```
+
+The existing handler manages validation through required fields, submission feedback, error reporting and the success popup. FormSubmit-specific action URLs and hidden fields are no longer needed.
+
+### Observed performance
+
+| Service | Local API response time | Result |
+|---|---:|---|
+| FormSubmit | 30.94 seconds | HTTP 500 |
+| FormSubmit | Approximately 78–90 seconds | HTTP 200 |
+| EmailJS | 1.46 seconds | HTTP 200 |
+
+The EmailJS test was approximately 62 times faster than the slowest successful FormSubmit test. These are individual local measurements, not a benchmark or guarantee of future response times. API confirmation and actual inbox delivery are separate; production delivery should be tested independently.
+
+### Security and spam protection
+
+- Use only the EmailJS public key in browser code; never expose private keys, Gmail passwords or OAuth tokens.
+- Configure allowed origins and CAPTCHA where supported by your EmailJS plan, and monitor usage limits.
+- Keep the recipient fixed in the EmailJS template rather than accepting it from visitors.
+- Browser-local admin controls are not server-side authentication. Do not store sensitive data or private credentials in localStorage or public source files.
+
+## Customization and project links
+
+Edit personal details, social links and contact information in `index.html`. Update project defaults in `script.js` and any saved admin data as needed.
+
+The portfolio restores missing demo links and screenshots from matching default project records. Existing browser-local data can override defaults, so verify stored project URLs when changes do not appear. In particular, Myolix should link to its project repository rather than the GitHub profile.
+
+Use relative asset paths for files hosted within the repository and valid absolute HTTPS URLs for external demos. Avoid placeholder `#` links for published demos. GitHub Pages hosts static files; projects requiring Python, PHP or database backends must be deployed separately.
+
+## Deployment
+
+Push changes to the repository:
+
 ```bash
-# Option 1 — just open the file
-open index.html
-
-# Option 2 — use VS Code Live Server extension (recommended)
-# Right-click index.html → Open with Live Server
+git add index.html script.js README.md
+git commit -m "Update portfolio and EmailJS contact form"
+git push origin main
 ```
 
----
+In GitHub repository Settings → Pages, configure deployment from the appropriate branch and folder (for a root-based deployment, `main` and `/ (root)`). Once deployed, visit the live site, hard-refresh and verify project links, screenshots and the contact form. If using an EmailJS origin allowlist, include `https://vinay-yadav25.github.io` and the local development origin as appropriate.
 
-## ✏️ Customisation
+## Acknowledgements
 
-### Update your details
-Open `index.html` and edit:
-- **Name & tagline** — Hero section `<h1>` and `<p class="hero-desc">`
-- **Profile photo** — Replace `assets/profile.JPG`
-- **Social links** — Hero and Contact sections
-- **CV** — Replace `Vinay-Resume.pdf` with your own file
-- **Projects** — Update project cards with your repo URLs and live demo links
+- [EmailJS](https://www.emailjs.com/) — contact form delivery
+- [Typed.js](https://github.com/mattboldt/typed.js/) — typewriter animation
+- [Google Fonts](https://fonts.google.com/) — typography
+- [GitHub Pages](https://pages.github.com/) — static hosting
 
-### Add a new project
-Copy a `.project-card` block in the Projects section and update:
-```html
-<div class="project-card">
-  <div class="project-number">04</div>
-  <h3>Your Project Name</h3>
-  <p>Brief description of what it does.</p>
-  <div class="project-tags">
-    <span class="tag">Tech1</span>
-    <span class="tag">Tech2</span>
-  </div>
-  <div class="project-btn-row">
-    <a href="https://github.com/your-repo" target="_blank" class="project-btn">
-      GitHub <span>↗</span>
-    </a>
-    <a href="https://your-demo.com" target="_blank" class="project-btn project-btn--demo">
-      Live Demo <span>▶</span>
-    </a>
-  </div>
-</div>
-```
+## Author
 
-### Update Live Demo links
-Replace `href="#"` on `.project-btn--demo` buttons with your deployed URLs once projects are live.
+**Vinay Yadav** — AI/ML Engineer & Web Developer
+
+[Live portfolio](https://vinay-yadav25.github.io/My-Portfolio/) · [GitHub](https://github.com/Vinay-Yadav25) · [LinkedIn](https://www.linkedin.com/in/vinay-yadav-25vy/)
 
 ---
 
-## 📬 Contact Form Setup
-
-The contact form uses [FormSubmit](https://formsubmit.co/) — no backend needed.
-
-The form action is already set:
-```html
-<form action="https://formsubmit.co/gvinayyadav25@gmail.com" method="POST">
-```
-
-First submission will send a confirmation email to activate the endpoint. After that, all messages land directly in your inbox.
-
----
-
-## 📱 Responsive Breakpoints
-
-| Breakpoint | Layout |
-|-----------|--------|
-| `> 900px` | Full desktop — hero split layout, 3-column skills grid |
-| `≤ 900px` | Tablet — stacked hero, 2-column stats |
-| `≤ 768px` | Mobile — single column, hamburger menu, stacked CTA buttons |
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
----
-
-## 🙌 Acknowledgements
-
-- [Typed.js](https://github.com/mattboldt/typed.js/) — typewriter effect
-- [FormSubmit](https://formsubmit.co/) — contact form backend
-- [Google Fonts](https://fonts.google.com/) — Inter & Space Grotesk
-- [GitHub Pages](https://pages.github.com/) — free hosting
-
----
-
-<p align="center">
-  Built with 💚 by <a href="https://github.com/Vinay-Yadav25">Vinay Yadav</a>
-</p>
+<p align="center">Built with 💚 by Vinay Yadav</p>
